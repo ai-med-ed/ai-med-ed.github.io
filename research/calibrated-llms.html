@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preprint: Calibrated large language models demonstrate a consistent advantage in a randomized longitudinal medical education intervention | Dendro</title>
+  <meta name="description" content="A year-long randomized study of a calibrated AI pipeline that turned Neurology Grand Rounds into summaries and quizzes. Students who received the summary scored higher in 9 of 11 clerkship cohorts.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dendroeducation.com/research/calibrated-llms.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dendro">
+  <meta property="og:title" content="Preprint: Calibrated large language models demonstrate a consistent advantage in a randomized longitudinal medical education intervention">
+  <meta property="og:description" content="A year-long randomized study of a calibrated AI pipeline that turned Neurology Grand Rounds into summaries and quizzes. Students who received the summary scored higher in 9 of 11 clerkship cohorts.">
+  <meta property="og:url" content="https://dendroeducation.com/research/calibrated-llms.html">
+  <meta property="og:image" content="https://dendroeducation.com/assets/research/calibrated-llms-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Quiz scores by arm and per-cohort effect sizes from the study">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-10-30">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preprint: Calibrated large language models demonstrate a consistent advantage in a randomized longitudinal medical education intervention">
+  <meta name="twitter:description" content="A year-long randomized study of a calibrated AI pipeline that turned Neurology Grand Rounds into summaries and quizzes. Students who received the summary scored higher in 9 of 11 clerkship cohorts.">
+  <meta name="twitter:image" content="https://dendroeducation.com/assets/research/calibrated-llms-card.jpg">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Calibrated large language models demonstrate a consistent advantage in a randomized longitudinal medical education intervention",
+    "datePublished": "2026-10-30",
+    "url": "https://dendroeducation.com/research/calibrated-llms.html",
+    "sameAs": "https://www.medrxiv.org/content/10.64898/2026.10.30.26366878",
+    "identifier": "doi:10.64898/2026.10.30.26366878",
+    "image": "https://dendroeducation.com/assets/research/calibrated-llms-card.jpg",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "author": [
+      {"@type": "Person", "name": "Jay Khurana"},
+      {"@type": "Person", "name": "Hossam A. Zaki"},
+      {"@type": "Person", "name": "Adam Dawer"},
+      {"@type": "Person", "name": "Ellie Pavlick"},
+      {"@type": "Person", "name": "Sahil Gupta"},
+      {"@type": "Person", "name": "Sriya Sai Pushpa Datla"},
+      {"@type": "Person", "name": "Salma Eldeeb"},
+      {"@type": "Person", "name": "Saima Chaudhry"},
+      {"@type": "Person", "name": "Syed A. Rizvi"}
+    ]
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="apple-touch-icon" href="../assets/logo.png">
+  <link rel="shortcut icon" href="../assets/logo.png">
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <style>
+    /* ── Article layout (matches blog/deskilling.html) ── */
+    .article-hero {
+      padding-top: 150px;
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--c-border-sub);
+    }
+    .article-wrap { max-width: 760px; margin: 0 auto; }
+    .article-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--c-text-sub);
+      margin-bottom: var(--space-lg);
+      transition: color var(--t-fast), gap var(--t-fast) var(--ease);
+    }
+    .article-back:hover { color: var(--c-green); gap: 10px; }
+    .article-tags { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md); }
+    .article-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--r-full);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(168,224,99,0.1);
+      color: var(--c-green);
+      border: 1px solid rgba(168,224,99,0.2);
+    }
+    /* Same treatment as the Research tag on media.html */
+    .article-tag.research {
+      background: rgba(99,179,224,0.1);
+      color: #7cc4e8;
+      border-color: rgba(99,179,224,0.2);
+    }
+    .article-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-lg);
+    }
+    .paper-authors {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--c-text);
+      font-weight: 500;
+    }
+    .paper-authors sup, .paper-affils sup { font-size: 0.7em; color: var(--c-text-sub); margin-left: 1px; }
+    .paper-affils {
+      list-style: none;
+      margin-top: var(--space-sm);
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--c-text-sub);
+    }
+    .paper-meta {
+      margin-top: var(--space-lg);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--c-text-dim);
+    }
+    .paper-meta a { color: var(--c-green); text-decoration: underline; text-underline-offset: 3px; }
+    .paper-notice {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--c-bg2);
+      border: 1px solid var(--c-border-sub);
+      border-left: 2px solid var(--c-green-muted);
+      border-radius: var(--r-md);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--c-text-sub);
+    }
+
+    /* ── Article body ── */
+    .article-body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: var(--space-xl) 0 var(--space-2xl);
+    }
+    .article-body > * + * { margin-top: var(--space-md); }
+    .article-body p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--c-text);
+      font-weight: 300;
+    }
+    .article-body h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: var(--space-xl);
+      margin-bottom: var(--space-sm);
+      scroll-margin-top: 100px;
+    }
+    .article-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: var(--space-lg);
+    }
+    .article-body a { color: var(--c-green); text-decoration: underline; text-underline-offset: 3px; }
+    .article-body i { font-style: italic; }
+
+    .cite { font-size: 0.68em; line-height: 0; margin-left: 1px; }
+    .article-body .cite a { text-decoration: none; font-weight: 500; }
+    .article-body .cite a:hover { text-decoration: underline; }
+
+    .paper-abstract {
+      padding: var(--space-lg);
+      background: var(--c-bg2);
+      border: 1px solid var(--c-border-sub);
+      border-radius: var(--r-lg);
+    }
+    .article-body .paper-abstract h2 { margin-top: 0; font-size: 1.15rem; }
+    .paper-abstract p { color: var(--c-text-sub) !important; }
+
+    /* Figures (white backgrounds, so they sit on a white frame) */
+    .paper-fig { margin: var(--space-lg) 0 var(--space-lg); scroll-margin-top: 100px; }
+    .paper-fig > a {
+      display: block;
+      background: var(--c-white);
+      border-radius: var(--r-lg);
+      padding: var(--space-md);
+      border: 1px solid var(--c-border);
+      transition: border-color var(--t-base) var(--ease);
+    }
+    .paper-fig > a:hover { border-color: var(--c-green-muted); }
+    .paper-fig img { display: block; width: 100%; height: auto; }
+    .paper-fig figcaption {
+      margin-top: var(--space-md);
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--c-text-sub);
+    }
+    .paper-fig figcaption strong { color: var(--c-text); font-weight: 600; }
+    .paper-fig figcaption b { color: var(--c-text); font-weight: 700; }
+
+    /* Tables */
+    .paper-table { margin: var(--space-lg) 0; scroll-margin-top: 100px; }
+    .paper-table-title { font-size: 0.9rem; color: var(--c-text-sub); margin-bottom: var(--space-sm); }
+    .paper-table-title strong { color: var(--c-text); font-weight: 600; }
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-lg);
+      background: var(--c-bg2);
+    }
+    .paper-table table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .paper-table th, .paper-table td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--c-border-sub);
+      vertical-align: top;
+    }
+    .paper-table th {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--c-text-sub);
+      background: var(--c-bg3);
+      vertical-align: bottom;
+      line-height: 1.4;
+    }
+    .paper-table td { color: var(--c-text); font-weight: 300; }
+    .paper-table tbody tr:last-child td { border-bottom: none; }
+    .paper-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .paper-table td.num { white-space: nowrap; }
+    .paper-table th:first-child, .paper-table td:first-child { padding-left: 14px; }
+    .paper-table th:last-child, .paper-table td:last-child { padding-right: 14px; }
+    .paper-table .row-total td { color: var(--c-text-sub); font-weight: 500; }
+    .paper-table .row-selected td { background: rgba(168,224,99,0.08); font-weight: 700; }
+    .paper-table .row-selected td:first-child { box-shadow: inset 2px 0 0 var(--c-green); }
+    .article-body .paper-table-note {
+      margin-top: var(--space-sm);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: var(--c-text-sub);
+    }
+
+    /* End matter */
+    .paper-notes {
+      margin-top: var(--space-xl) !important;
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--c-border-sub);
+    }
+    .paper-notes h3 { font-size: 0.95rem; margin-top: var(--space-md); }
+    .paper-notes h3:first-child { margin-top: 0; }
+    .article-body .paper-notes p { font-size: 0.92rem; color: var(--c-text-sub); margin-top: var(--space-xs); }
+
+    .paper-refs {
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-lg);
+      background: var(--c-bg2);
+      margin-top: var(--space-lg) !important;
+    }
+    .paper-refs summary {
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .paper-refs summary::-webkit-details-marker { display: none; }
+    .paper-refs summary::before {
+      content: '+';
+      width: 22px; height: 22px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--c-border);
+      border-radius: 50%;
+      color: var(--c-green);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .paper-refs[open] summary::before { content: '\2212'; }
+    .paper-refs summary span { color: var(--c-text-dim); font-weight: 400; }
+    .paper-refs ol {
+      padding: 0 var(--space-lg) var(--space-lg) calc(var(--space-lg) + 1.4em);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--c-text-sub);
+      word-break: break-word;
+    }
+    .paper-refs li { margin-top: 6px; scroll-margin-top: 100px; }
+    .paper-refs li::marker { color: var(--c-text-dim); }
+    .paper-refs li:target { color: var(--c-text); }
+
+    .article-body .paper-source {
+      margin-top: var(--space-lg);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--c-text-sub);
+    }
+
+    /* ── CTA ── */
+    .article-cta {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--c-bg2);
+      border: 1px solid var(--c-border-sub);
+      border-radius: var(--r-xl);
+      padding: var(--space-xl);
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .article-body p { font-size: 1rem; }
+      .paper-abstract { padding: var(--space-md); }
+      .paper-fig > a { padding: var(--space-sm); border-radius: var(--r-md); }
+      .article-cta { padding: var(--space-lg) var(--space-md); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<div class="nav-wrapper" id="navWrapper">
+  <nav class="nav container">
+    <a href="../index.html" class="nav-logo">
+      <img src="../assets/logo.png" alt="Dendro logo" />
+      <span class="nav-logo-text">Dendro</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#features">Features</a></li>
+      <li><a href="../media.html" class="active">Media</a></li>
+      <li><a href="../blog.html">Blog</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <a href="https://app.dendroeducation.com/login" class="btn btn-secondary" style="padding:9px 20px; font-size:0.85rem;">Sign in</a>
+      <a href="../contact.html" class="btn btn-primary" style="padding:9px 20px; font-size:0.85rem;">Get in touch</a>
+    </div>
+  </nav>
+</div>
+
+<!-- Article hero -->
+<div class="article-hero">
+  <div class="container">
+    <div class="article-wrap">
+      <a href="../media.html" class="article-back">← Back to media</a>
+      <div class="article-tags">
+        <span class="article-tag research">Research</span>
+        <span class="article-tag">Preprint</span>
+      </div>
+      <h1 class="article-title">Calibrated large language models demonstrate a consistent advantage in a randomized longitudinal medical education intervention</h1>
+      <p class="paper-authors">Jay Khurana<sup>1</sup>, Hossam A. Zaki<sup>1</sup>, Adam Dawer<sup>1</sup>, Ellie Pavlick<sup>2</sup>, Sahil Gupta<sup>3</sup>, Sriya Sai Pushpa Datla<sup>3</sup>, Salma Eldeeb<sup>3</sup>, Saima Chaudhry<sup>1,4</sup>, Syed A. Rizvi<sup>1,4</sup></p>
+      <ul class="paper-affils">
+        <li><sup>1</sup> The Warren Alpert Medical School of Brown University, Providence, RI, USA</li>
+        <li><sup>2</sup> Department of Computer Science, Brown University, Providence, RI, USA</li>
+        <li><sup>3</sup> Brown University, Providence, RI, USA</li>
+        <li><sup>4</sup> Department of Neurology, Brown University Health, Providence, RI, USA</li>
+      </ul>
+      <p class="paper-meta">Preprint · Posted to medRxiv on October 30, 2026 · <a href="https://www.medrxiv.org/content/10.64898/2026.10.30.26366878" target="_blank" rel="noopener">Read the full preprint ↗</a> · <a href="https://www.medrxiv.org/content/10.64898/2026.10.30.26366878v1.full.pdf" target="_blank" rel="noopener">PDF</a></p>
+      <p class="paper-notice">This is a preprint. It reports new research that has not been certified by peer review and should not be used to guide clinical practice.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Article body -->
+<article class="container">
+  <div class="article-body">
+    <section class="paper-abstract" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>Medical trainees increasingly use large language models to review lecture material, but the educational value of that output depends on how it is generated, with prompt and model choice rarely measured. We tested a calibrated pipeline converting Neurology Grand Rounds recordings into summaries and quizzes in a year-long randomized study. In Phase 1, six summary and six question prompts across two models were scored with 2,692 rubric annotations. Claude Prompt 0 produced the best summaries (composite 76.9%) and GPT Prompt 1 the best questions (79.6%); quality varied widely by prompt, and neither model won both tasks. In Phase 2, students in 11 clerkship cohorts over a year were randomized within cohort to receive a summary before each quiz. Summary recipients reported reviewing more and studying faster and scored higher in 9 of 11 cohorts (<i>p</i> = 0.026), although the between-student difference was small (+0.28 of 10 points; <i>P</i> = 0.28).</p>
+    </section>
+
+    <h2 id="introduction">Introduction</h2>
+    <p>Medical trainees are increasingly turning to large language models (LLMs) to compress, retrieve, and review the growing volume of clinical content they must master.<sup class="cite"><a href="#ref-1" title="1. Densen, P. Challenges and opportunities facing medical education. Trans. Am. Clin. Climatol. Assoc. 122, 48–58 (2011). | 2. Wynter, L., Burgess, A., Kalman, E., Heron, J. E. &amp; Bleasel, J. Medical students: what educational resources are they using? BMC Med. Educ. 19, 36 (2019).">1,2</a></sup> Survey data suggest that generative AI tools are already a routine part of many medical students' study habits.<sup class="cite"><a href="#ref-3" title="3. Popa, D.-I. et al. Assessing Generative AI Adoption, Tool Preferences, and Cognitive Reliance Among Medical Students: A Cross-Sectional Study. Int. Med. Educ. 5, 66 (2026). | 4. Abouammoh, N. et al. Perceptions and Earliest Experiences of Medical Students and Faculty With ChatGPT in Medical Education: Qualitative Study. JMIR Med. Educ. 11, e63400 (2025). | 5. Fu, L. et al. Mixed-methods study on GenAI Usage, dependence behaviors, and standardized application paths among Chinese medical students. npj Digit. Med. 9, 714 (2026).">3–5</a></sup> In neurology in particular, a discipline with dense, hierarchical knowledge structures and a high cognitive load,<sup class="cite"><a href="#ref-6" title="6. Zinchuk, A. V., Flanagan, E. P., Tubridy, N. J., Miller, W. A. &amp; McCullough, L. D. Attitudes of US medical trainees towards neurology education: ‘Neurophobia’ - a global issue. BMC Med. Educ. 10, 49 (2010).">6</a></sup> Grand Rounds remain a cornerstone of clerkship and residency education, but the volume and pace of content, alongside co-occurring clinical responsibilities, can outstrip trainees' capacity to consolidate it before clinical duties resume. Grand rounds are often delivered as slide-driven, largely passive presentations with limited opportunity for questions,<sup class="cite"><a href="#ref-7" title="7. Van Hoof, T. J., Monson, R. J., Majdalany, G. T., Giannotti, T. E. &amp; Meehan, T. P. A Case Study of Medical Grand Rounds: Are We Using Effective Methods? Acad. Med. 84, 1144–1151 (2009).">7</a></sup> and attendees usually leave without companion learning material.</p>
+    <p>Despite this rapid adoption, much of the published evidence base still consists of studies that benchmark LLM performance against standardized examinations. ChatGPT performed near the U.S. Medical Licensing Examination (USMLE) passing threshold in early evaluations,<sup class="cite"><a href="#ref-8" title="8. Kung, T. H. et al. Performance of ChatGPT on USMLE: Potential for AI-assisted medical education using large language models. PLOS Digit. Health 2, e0000198 (2023). | 9. Gilson, A. et al. How Does ChatGPT Perform on the United States Medical Licensing Examination (USMLE)? The Implications of Large Language Models for Medical Education and Knowledge Assessment. JMIR Med. Educ. 9, e45312 (2023).">8,9</a></sup> and on neurology board-style examinations it performed within the range of human test-takers,<sup class="cite"><a href="#ref-10" title="10. Chen, T. C. et al. Assessment of ChatGPT’s performance on neurology written board examination questions. BMJ Neurol. Open 5, e000530 (2023).">10</a></sup> with GPT-4 exceeding the mean human score.<sup class="cite"><a href="#ref-11" title="11. Schubert, M. C., Wick, W. &amp; Venkataramani, V. Performance of Large Language Models on a Neurology Board–Style Examination. JAMA Netw. Open 6, e2346721 (2023).">11</a></sup> Benchmark performance has risen quickly since,<sup class="cite"><a href="#ref-12" title="12. Singhal, K. et al. Large language models encode clinical knowledge. Nature 620, 172–180 (2023). | 13. Newton, P. M. et al. Can ChatGPT-4o Really Pass Medical Science Exams? A Pragmatic Analysis Using Novel Questions. Med. Sci. Educ. 35, 721–729 (2025). | 14. Çelik, A., Kırış, T., Kocabaş, U., Özdemir, E. &amp; Karaca, M. Psychometric characterization of human and artificial intelligence performance on cardiology residency in-service examination items. npj Digit. Med. https://doi.org/10.1038/s41746-026-03002-9 (2026) doi:10.1038/s41746-026-03002-9.">12–14</a></sup> which makes the ceiling on this class of question a moving target rather than a finding. These studies remain valuable as feasibility demonstrations, but they evaluate model capability rather than true curricular integration.</p>
+    <p>Test-enhanced learning, the well-established cognitive-psychology principle that retrieval practice with feedback durably improves retention,<sup class="cite"><a href="#ref-15" title="15. Roediger, H. L. &amp; Karpicke, J. D. Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention. Psychol. Sci. 17, 249–255 (2006). | 16. Larsen, D. P., Butler, A. C. &amp; Roediger III, H. L. Test-enhanced learning in medical education. Med. Educ. 42, 959–966 (2008). | 17. Karpicke, J. D. &amp; Blunt, J. R. Retrieval Practice Produces More Learning than Elaborative Studying with Concept Mapping. Science 331, 772–775 (2011). | 18. Larsen, D. P., Butler, A. C. &amp; Roediger III, H. L. Comparative effects of test-enhanced learning and self-explanation on long-term retention. Med. Educ. 47, 674–682 (2013). | 19. Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. &amp; Willingham, D. T. Improving Students’ Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology. Psychol. Sci. Public Interest 14, 4–58 (2013). | 20. Green, M. L., Moeller, J. J. &amp; Spak, J. M. Test-enhanced learning in health professions education: A systematic review: BEME Guide No. 48. Med. Teach. 40, 337–350 (2018).">15–20</a></sup> provides a strong theoretical motivation for using LLMs to scale weekly quizzing in clerkship education, but only if the generated content is correct, relevant, and aligned with learning objectives. A lecture-specific summary supplied before assessment functions as an advance organizer, giving learners a structure into which new material can be assimilated.<sup class="cite"><a href="#ref-21" title="21. Ausubel, D. P. The use of advance organizers in the learning and retention of meaningful verbal material. J. Educ. Psychol. 51, 267–272 (1960).">21</a></sup> Advance organizers produce small but consistent gains in learning and retention across a large meta-analytic literature,<sup class="cite"><a href="#ref-22" title="22. Luiten, J., Ames, W. &amp; Ackerson, G. A Meta-analysis of the Effects of Advance Organizers on Learning and Retention. Am. Educ. Res. J. 17, 211–218 (1980).">22</a></sup> and supplying that structure externally reduces the extraneous cognitive load of reconstructing it from a lengthy transcript.<sup class="cite"><a href="#ref-23" title="23. Young, J. Q., Van Merrienboer, J., Durning, S. &amp; Ten Cate, O. Cognitive Load Theory: Implications for medical education: AMEE Guide No. 86. Med. Teach. 36, 371–384 (2014).">23</a></sup> This is distinct from summarization carried out by the learner, which reviews of study techniques rate as low utility.<sup class="cite"><a href="#ref-19" title="19. Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. &amp; Willingham, D. T. Improving Students’ Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology. Psychol. Sci. Public Interest 14, 4–58 (2013).">19</a></sup></p>
+    <p>Reviews and early curricular reports of LLMs in pedagogy consistently emphasize that giving learners raw access to a chatbot is not the same as deploying a curated AI pipeline.<sup class="cite"><a href="#ref-24" title="24. Lucas, H. C., Upperman, J. S. &amp; Robinson, J. R. A systematic review of large language models and their implications in medical education. Med. Educ. 58, 1276–1285 (2024). | 25. Preiksaitis, C. &amp; Rose, C. Opportunities, Challenges, and Future Directions of Generative Artificial Intelligence in Medical Education: Scoping Review. JMIR Med. Educ. 9, e48785 (2023). | 26. Abd-alrazaq, A. et al. Large Language Models in Medical Education: Opportunities, Challenges, and Future Directions. JMIR Med. Educ. 9, e48291 (2023). | 27. Divito, C. B., Katchikian, B. M., Gruenwald, J. E. &amp; Burgoon, J. M. The tools of the future are the challenges of today: The use of ChatGPT in problem-based learning medical education. Med. Teach. 46, 320–322 (2024). | 28. Magalhães Araujo, S. &amp; Cruz-Correia, R. Incorporating ChatGPT in Medical Informatics Education: Mixed Methods Study on Student Perceptions and Experiential Integration Proposals. JMIR Med. Educ. 10, e51151 (2024).">24–28</a></sup> For the subset of studies where LLMs are applied in a structured manner, the design of the LLM intervention, meaning prompt phrasing, model choice, content structure, and hallucination handling, is rarely treated as a measured variable, even though it is plausibly a dominant determinant of educational effect. In a curricular setting, an educational intervention therefore encompasses not only the underlying model, but also the source material, prompts, and output structure.</p>
+    <p>This study addresses two gaps. First, prompt and model selection are rarely evaluated against standardized rubrics that capture the dimensions clinicians actually care about: hallucination,<sup class="cite"><a href="#ref-29" title="29. Ji, Z. et al. Survey of Hallucination in Natural Language Generation. ACM Comput. Surv. 55, 248 (2023). | 30. Tam, T. Y. C. et al. A framework for human evaluation of large language models in healthcare derived from literature review. npj Digit. Med. 7, 258 (2024).">29,30</a></sup> learning-objective coverage, and expert-rated clinical relevance.<sup class="cite"><a href="#ref-31" title="31. Kıyak, Y. S. &amp; Emekli, E. ChatGPT prompts for generating multiple-choice questions in medical education and evidence on their validity: a literature review. Postgrad. Med. J. 100, 858–865 (2024). | 32. Kıyak, Y. S., Kaya, A. B. &amp; Emekli, E. Validity of AI-generated multiple-choice questions in medical education: a systematic review. Postgrad. Med. J. https://doi.org/10.1093/postmj/qgag057 (2026) doi:10.1093/postmj/qgag057. | 33. Linde, P. et al. Psychometric properties and detectability of GPT-4o–generated multiple-choice questions compared with human-authored items across imaging specialties. npj Digit. Med. 9, 132 (2026). | 34. Qian, W. et al. Performance of DeepSeek in the generation of in-training examination questions in radiology resident education. npj Digit. Med. 9, 384 (2026).">31–34</a></sup> Prompt phrasing is recognized as a clinical competency in its own right,<sup class="cite"><a href="#ref-35" title="35. Meskó, B. Prompt Engineering as an Important Emerging Skill for Medical Professionals: Tutorial. J. Med. Internet Res. 25, e50638 (2023).">35</a></sup> LLM summaries of medical evidence can be factually inconsistent with their source,<sup class="cite"><a href="#ref-36" title="36. Tang, L. et al. Evaluating large language models on medical evidence summarization. npj Digit. Med. 6, 158 (2023).">36</a></sup> and adaptation strategy determines whether model output matches expert-written text on summarization tasks.<sup class="cite"><a href="#ref-37" title="37. Van Veen, D. et al. Adapted large language models can outperform medical experts in clinical text summarization. Nat. Med. 30, 1134–1142 (2024).">37</a></sup> In medical education, this quality control is particularly important because inaccurate or clinically irrelevant generated content may be incorporated into learners’ knowledge. Second, almost no work has prospectively deployed an LLM pipeline as a recurring weekly curricular intervention across multiple cohorts within a single specialty; the closest precedents are tool descriptions and content-generation pipelines validated without learner deployment,<sup class="cite"><a href="#ref-38" title="38. Nam, Y. et al. Human-in-the-loop validation of a sequential multi-LLM medical education pipeline. npj Digit. Med. https://doi.org/10.1038/s41746-026-02978-8 (2026) doi:10.1038/s41746-026-02978-8. | 39. Pendergrast, T. &amp; Chalmers, Z. Anki Tagger: A Generative AI Tool for Aligning Third-Party Resources to Preclinical Curriculum. JMIR Med. Educ. 9, e48780 (2023).">38,39</a></sup> or deployments confined to a single cohort.<sup class="cite"><a href="#ref-40" title="40. Khurana, J. et al. From lectures to learning outcomes: meaningful integration of AI-generated content in pre-clerkship medical training. BMC Med. Educ. https://doi.org/10.1186/s12909-026-09975-1 (2026) doi:10.1186/s12909-026-09975-1.">40</a></sup></p>
+    <p>To address the gap of standardization of intervention quality, we developed a calibrated end-to-end pipeline (<a href="#fig1">Fig. 1a</a>) that ingests recorded Neurology Grand Rounds, transcribes them,<sup class="cite"><a href="#ref-41" title="41. Radford, A. et al. Robust speech recognition via large-scale weak supervision. in Proc. 40th International Conference on Machine Learning vol. 202 28492–28518 (PMLR, 2023).">41</a></sup> and generates lecture summaries and 10-item MCQ quizzes. We calibrated the pipeline (Phase 1) by scoring six summary prompt variants and six MCQ prompt variants across two LLMs on three full lectures, yielding 2,692 rubric annotations. To address the gap in longitudinal tracking, we then deployed the resulting optimized pipeline (Phase 2) across 11 cohorts of third-year clerkship students under a within-cohort randomized design, comparing students who received AI summaries to those who took the same AI-generated quiz without a summary. We hypothesized that students who received the AI-generated summaries would outperform those who didn’t on the weekly quizzes, while also endorsing improved efficiency and reviewability.</p>
+    <figure class="paper-fig" id="fig1">
+      <a href="../assets/research/calibrated-llms-fig1-pipeline.webp" target="_blank" rel="noopener" aria-label="Open Fig. 1 full size">
+        <img src="../assets/research/calibrated-llms-fig1-pipeline.webp" width="1800" height="1981" loading="lazy" alt="Fig. 1: Pipeline architecture and participant flow.">
+      </a>
+      <figcaption><strong>Fig. 1 | Pipeline architecture and participant flow.</strong> <b>a</b>, The four-stage generation pipeline. Recorded Grand Rounds audio is transcribed with Whisper large-v3, processed by a calibrated LLM under a structured prompt to produce a one-page summary and a ten-item MCQ quiz, and delivered to randomized arms. The dashed inset summarizes Phase 1 prompt calibration, in which two models and three prompt variants were scored across two tasks and three lectures using 2,692 rubric annotations, selecting Claude Prompt 0 for summaries and GPT Prompt 1 for MCQs. <b>b</b>, CONSORT-style flow for the Phase 2 randomized intervention. Of 137 students enrolled across 11 sequential cohorts, 17 submitted no quiz and 120 contributed at least one analyzed response (62 Summary, 58 No-summary), giving 317 analyzed responses from 323 collected.</figcaption>
+    </figure>
+
+    <h2 id="results">Results</h2>
+    <h3>Phase 1: Prompt calibration</h3>
+    <p>Composite scores by prompt, computed from the rubric in <a href="#table1">Table 1</a>, are shown in <a href="#fig2">Fig. 2</a> and <a href="#table2">Table 2</a>. Among summary prompts (<a href="#fig2">Fig. 2a</a>), Claude Prompt 0 (P0), chain of thought, achieved the highest composite (76.9%), driven by a 100% hallucination-free rate and the highest learning-objective coverage (82.6%); GPT prompts P1 and P2 hallucinated content on 50% of evaluated lectures, disqualifying them for clinical educational use. Among MCQ prompts (<a href="#fig2">Fig. 2b</a>), GPT Prompt 1 (P1) achieved the highest composite (79.6%), with the highest summary-only answerability (53.8%), the joint-highest hallucination-free rate (100%), and the second-highest expert-rated relevance (85.0%). Notably, no single model dominated both tasks: Claude excelled at summaries, GPT at question generation. Furthermore, the chain-of-thought prompt (P0) outperformed the baseline prompt (P1) for summary generation in both models. The deployed pipeline therefore combined Claude P0 for summaries and GPT P1 for MCQs.</p>
+    <figure class="paper-fig" id="fig2">
+      <a href="../assets/research/calibrated-llms-fig2-calibration.webp" target="_blank" rel="noopener" aria-label="Open Fig. 2 full size">
+        <img src="../assets/research/calibrated-llms-fig2-calibration.webp" width="1800" height="996" loading="lazy" alt="Fig. 2: Phase 1 prompt calibration composite scores.">
+      </a>
+      <figcaption><strong>Fig. 2 | Phase 1 prompt calibration composite scores.</strong> <b>a</b>, Summary prompt variants scored on S1 (hallucination-free rate), S2 (overall MCQ answerability from the summary alone) and S3 (learning-objective coverage, the proportion of the lecture's stated learning objectives addressed by the summary, judged by trained reviewers), with the equal-weighted composite in amber. <b>b</b>, MCQ prompt variants scored on M1 (expert clinical relevance), M2 (answerability across candidate summaries) and M3 (MCQ hallucination-free rate). Green markers indicate the variant selected for deployment.</figcaption>
+    </figure>
+    <div class="paper-table" id="table2">
+      <div class="paper-table-title"><strong>Table 2.</strong> Phase 1 prompt calibration results.</div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Task</th><th>Model</th><th>Prompt</th><th class="num">Annotations</th><th class="num">Hallucination-free %</th><th class="num">Answerability %</th><th class="num">Relevance %</th><th class="num">Composite %</th></tr></thead>
+          <tbody>
+            <tr class="row-selected"><td>Summary</td><td>Claude</td><td>P0</td><td class="num">102</td><td class="num">100</td><td class="num">48.0</td><td class="num">82.6</td><td class="num">76.9</td></tr>
+            <tr><td>Summary</td><td>Claude</td><td>P1</td><td class="num">102</td><td class="num">100</td><td class="num">20.0</td><td class="num">32.6</td><td class="num">50.9</td></tr>
+            <tr><td>Summary</td><td>Claude</td><td>P2</td><td class="num">102</td><td class="num">100</td><td class="num">23.0</td><td class="num">39.1</td><td class="num">54.0</td></tr>
+            <tr><td>Summary</td><td>GPT</td><td>P0</td><td class="num">122</td><td class="num">100</td><td class="num">34.2</td><td class="num">50.8</td><td class="num">61.7</td></tr>
+            <tr><td>Summary</td><td>GPT</td><td>P1</td><td class="num">122</td><td class="num">50</td><td class="num">27.5</td><td class="num">47.5</td><td class="num">41.7</td></tr>
+            <tr><td>Summary</td><td>GPT</td><td>P2</td><td class="num">122</td><td class="num">50</td><td class="num">29.2</td><td class="num">40.8</td><td class="num">40.0</td></tr>
+            <tr><td>MCQ</td><td>Claude</td><td>P0</td><td class="num">334</td><td class="num">95.0</td><td class="num">23.8</td><td class="num">70.6</td><td class="num">63.1</td></tr>
+            <tr><td>MCQ</td><td>Claude</td><td>P1</td><td class="num">336</td><td class="num">90.0</td><td class="num">27.5</td><td class="num">72.2</td><td class="num">63.2</td></tr>
+            <tr><td>MCQ</td><td>Claude</td><td>P2</td><td class="num">330</td><td class="num">100</td><td class="num">25.0</td><td class="num">83.3</td><td class="num">69.4</td></tr>
+            <tr><td>MCQ</td><td>GPT</td><td>P0</td><td class="num">330</td><td class="num">96.7</td><td class="num">33.3</td><td class="num">70.0</td><td class="num">66.7</td></tr>
+            <tr class="row-selected"><td>MCQ</td><td>GPT</td><td>P1</td><td class="num">360</td><td class="num">100</td><td class="num">53.8</td><td class="num">85.0</td><td class="num">79.6</td></tr>
+            <tr><td>MCQ</td><td>GPT</td><td>P2</td><td class="num">330</td><td class="num">96.7</td><td class="num">34.2</td><td class="num">90.0</td><td class="num">73.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="paper-table-note">Both summaries and MCQs were assessed by hallucination rate, answerability, and relevance. For summary prompts, these three categories mapped onto S1 (hallucination-free rate), S2 (overall MCQ answerability from the summary alone) and S3 (learning-objective coverage, the proportion of the lecture's stated learning objectives addressed by the summary, judged by trained reviewers). For MCQ prompts they are M3 (MCQ hallucination-free rate), M2 (answerability across candidate summaries) and M1 (expert-rated clinical relevance), reported in the same column order. Composite is the equal-weighted mean of the three. Bold rows were selected for deployment. Composite scores identify Claude Prompt 0 for summaries and GPT Prompt 1 for MCQs.</p>
+    </div>
+    <h3>Phase 2: Quiz performance</h3>
+    <p>A total of 323 deduplicated quiz responses were collected across 31 quiz administrations (<a href="#fig1">Fig. 1b</a>). Six responses could not be matched to a randomization assignment and were excluded, leaving 317 analyzed responses from 120 unique students, 62 in the Summary arm and 58 in the No-summary arm (Summary arm = 166 responses; No-summary arm = 151 responses).</p>
+    <p>In the between-student comparison, mean scores were 8.14 in the Summary arm and 7.86 in the No-summary arm, a difference of +0.28 points on a 10-point quiz (95% CI −0.23 to +0.80; Cohen's <i>d</i> = +0.20, 95% CI −0.16 to +0.56; <i>P</i> = 0.28). The pooled comparison of all 317 responses gave a similar estimate (+0.29 points, 95% CI −0.11 to +0.69; <i>d</i> = +0.16; <i>P</i> = 0.15) but overstates precision: the intraclass correlation for student was 0.38, implying an effective sample size of approximately 195 rather than 317. A mixed-effects model using all responses returned essentially the same estimate (+0.27 points, 95% CI −0.24 to +0.79; <i>P</i> = 0.30). The distribution of responses in each arm is shown in <a href="#fig3">Fig. 3a</a>; scores in both arms are concentrated in the upper part of the scale, with 65.6% at 8 or above.</p>
+    <p>Per-cohort effect sizes are displayed in <a href="#fig3">Fig. 3b</a>, and per-quiz means by arm in Supplementary Fig. S1. The Summary arm scored higher in 9 of 11 cohorts, a pattern unlikely to arise by chance under the randomization test (one-sided <i>P</i> = 0.026, two-sided <i>P</i> = 0.053; Supplementary Fig. S2); the exact binomial sign test gave one-sided <i>P</i> = 0.033 (two-sided <i>P</i> = 0.065), so both two-sided values sit just above 0.05. The two cohorts favoring the No-summary arm were not the smallest: they contributed 33 and 38 responses, more than most cohorts favoring the Summary arm, and their differences (−1.13 and −0.79 points) were among the largest in absolute magnitude. Weighting each cohort's difference by its number of responses, rather than counting direction alone, gave a smaller advantage that did not reach significance (+0.22 points; one-sided <i>P</i> = 0.21).</p>
+    <h3>Phase 2: Subjective learning effects</h3>
+    <p>Sixty-three students returned the end-of-cohort survey (<a href="#fig3">Fig. 3c</a>). Item denominators differ because students who reported not having received a summary were not asked the summary-specific items. Among summary recipients, 78.8% (26/33) reported being more likely to review Grand Rounds content as a result of receiving the summary, 82.4% (14/17) reported reduced time required to understand the material, and 65.6% (21/32) reported better overall understanding. 58.7% (37/63) of students reported the questions improved their understanding of Grand Rounds content, with 70% (42/60) agreeing the same of the associated question explanations. The response scale offered no neutral option, so every respondent fell on either the agree or the disagree side of each item, and a substantial majority chose agree on all four questions.</p>
+    <figure class="paper-fig" id="fig3">
+      <a href="../assets/research/calibrated-llms-fig3-outcomes.webp" target="_blank" rel="noopener" aria-label="Open Fig. 3 full size">
+        <img src="../assets/research/calibrated-llms-fig3-outcomes.webp" width="1800" height="1485" loading="lazy" alt="Fig. 3: Phase 2 intervention outcomes.">
+      </a>
+      <figcaption><strong>Fig. 3 | Phase 2 intervention outcomes.</strong> <b>a</b>, Distribution of individual quiz scores by arm (Annotations give the principal between-student comparison, in which each student contributes one mean score (Welch's t-test, <i>P</i> = 0.28; <i>d</i> = +0.20), and the mixed-effects model fitted to all responses (<i>P</i> = 0.30). <b>b</b>, Per-cohort standardized mean difference (Cohen's <i>d</i>) with approximate 95% confidence intervals; marker area is proportional to total responses, and per-cohort arm sizes are given in parentheses. Cohorts are numbered 1 to 11 in chronological order, and the dashed line marks the pooled response-level d (+0.16). The Summary arm scored higher in 9 of 11 cohorts (randomization test on the number of cohorts favoring Summary, permuting arm assignment among students within cohort, one-sided <i>P</i> = 0.026; exact binomial <i>P</i> = 0.033). <b>c</b>, End-of-cohort survey responses on a six-point Likert scale; denominators differ by item because summary-specific items were shown only to students who reported receiving a summary.</figcaption>
+    </figure>
+
+    <h2 id="discussion">Discussion</h2>
+    <p>This study provides three concrete contributions to the literature on LLMs in medical education. First, we show that prompt and model selection materially affect educational content quality, and that no single model dominates: Claude P0, the chain-of-thought prompt, produced the cleanest summaries, while GPT P1 produced the most relevant and answerable MCQs. Second, when the calibrated pipeline was deployed in a real curricular setting, students who received AI summaries scored higher than those who did not in 9 of 11 cohorts, a consistent advantage under a randomization test on the direction of the cohort differences (one-sided <i>P</i> = 0.026) that is unaffected by the clustering of repeated quizzes within students, because students are nested within cohorts. Replication of direction across 11 consecutive rotations, with different students, lecturers, and content over 13 months, is the most robust feature of the data. What the study does not establish is magnitude: the between-student difference (+0.28 points, 95% CI −0.23 to +0.80) is small, and weighting cohorts by size rather than counting direction does not reach significance. Third, the subjective effect on study behavior was substantial: more than three-quarters of summary recipients reported being more likely to review content and needing less time to understand it.</p>
+    <p>The prompt-calibration component of this study addresses the first gap identified in the Introduction, one that recent reviews have also flagged.<sup class="cite"><a href="#ref-24" title="24. Lucas, H. C., Upperman, J. S. &amp; Robinson, J. R. A systematic review of large language models and their implications in medical education. Med. Educ. 58, 1276–1285 (2024). | 25. Preiksaitis, C. &amp; Rose, C. Opportunities, Challenges, and Future Directions of Generative Artificial Intelligence in Medical Education: Scoping Review. JMIR Med. Educ. 9, e48785 (2023). | 42. Jung, E., Durning, S. J. &amp; Schuwirth, L. Health professions education (HPE) in the age of generative AI. npj Digit. Med. https://doi.org/10.1038/s41746-026-03042-1 (2026) doi:10.1038/s41746-026-03042-1.">24,25,42</a></sup> The 36-percentage-point composite-score gap between the best summary prompt (Claude P0, 76.9%) and the worst (GPT P2, 40.0%) underscores how much variance is hidden behind generic LLM usage. This degree of prompt-induced variance is incompatible with publication-grade reproducibility unless prompts are reported in detail and evaluated against a standardized rubric.<sup class="cite"><a href="#ref-30" title="30. Tam, T. Y. C. et al. A framework for human evaluation of large language models in healthcare derived from literature review. npj Digit. Med. 7, 258 (2024). | 43. Gallifant, J. et al. The TRIPOD-LLM reporting guideline for studies using large language models. Nat. Med. 31, 60–69 (2025).">30,43</a></sup> Prompt design, not model identity alone, governed output quality: within a single model, summary composites varied by up to 26 percentage points across prompt variants (Claude P0, 76.9%; Claude P1, 50.9%). Work on the psychometric properties of model-generated items reaches a compatible conclusion: generated MCQs can approach human-authored items on difficulty and discrimination, but only under specific generation conditions.<sup class="cite"><a href="#ref-32" title="32. Kıyak, Y. S., Kaya, A. B. &amp; Emekli, E. Validity of AI-generated multiple-choice questions in medical education: a systematic review. Postgrad. Med. J. https://doi.org/10.1093/postmj/qgag057 (2026) doi:10.1093/postmj/qgag057. | 33. Linde, P. et al. Psychometric properties and detectability of GPT-4o–generated multiple-choice questions compared with human-authored items across imaging specialties. npj Digit. Med. 9, 132 (2026). | 34. Qian, W. et al. Performance of DeepSeek in the generation of in-training examination questions in radiology resident education. npj Digit. Med. 9, 384 (2026).">32–34</a></sup> Most informal use of these tools relies on a single unrefined prompt, which is the condition under which that variance is least visible to the learner. Because no model led on both tasks, multi-model architectures should be the default. Hard-coding a single foundation model into a curriculum is a methodological mistake. In our evaluations, two GPT prompt variants had a 50% hallucination rate, which is incompatible with unsupervised educational use regardless of the model’s headline accuracy. Evaluations of LLM-generated pharmacotherapy simulations found the same weakness: clinical accuracy was the domain most often failed, even where instructional design was rated highly.<sup class="cite"><a href="#ref-44" title="44. Farrag, A. N., El-Zeiny, A. &amp; Ali, A. M. Evaluating large language models for pharmacotherapy simulations: a mixed-methods study. npj Digit. Med. 9, 355 (2026).">44</a></sup> Programs and medical schools evaluating commercial AI study tools should therefore ask not only which model a tool uses and how it performs on benchmarks, but also how its prompts were calibrated and against what rubric. Emerging competency frameworks for AI in medical education make the same point from the curricular side.<sup class="cite"><a href="#ref-45" title="45. Hunt, V. M. et al. What the AI era doctor should know: a scoping review of proposed artificial intelligence competencies for medical education. npj Digit. Med. 9, 732 (2026). | 46. McGrath, S. P., Kim, K. K., Johl, K., Wang, H. &amp; Anderson, N. AI-PACE: a framework for integrating AI into medical education. npj Digit. Med. 9, 595 (2026).">45,46</a></sup></p>
+    <p>At most institutions, Neurology Grand Rounds and other structured educational activities offer no companion learning material, leaving participants with only the knowledge they obtained directly from the lecture. Teaching time is also vulnerable to interruption: among surgical residents, disruptive interruptions were about three times as frequent during feedback, coaching and informal teaching as across the workday overall,<sup class="cite"><a href="#ref-47" title="47. Zhang, C. J., Walser, E., Mierzwa, A. &amp; Ott, M. Learning Interrupted: Educational Impact of Interruptions on Surgical Residents. J. Surg. Educ. 79, 875–884 (2022).">47</a></sup> and attending rounds averaged 12.6 interruptions per session.<sup class="cite"><a href="#ref-48" title="48. Armendariz, J. et al. Interruptions to Attending Physician Rounds and Their Effect on Resident Education. J. Grad. Med. Educ. 13, 266–275 (2021).">48</a></sup> A long line of work in cognitive psychology shows that retrieval practice, meaning repeated and spaced testing with feedback, produces substantially stronger long-term retention than re-reading the same material.<sup class="cite"><a href="#ref-15" title="15. Roediger, H. L. &amp; Karpicke, J. D. Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention. Psychol. Sci. 17, 249–255 (2006). | 18. Larsen, D. P., Butler, A. C. &amp; Roediger III, H. L. Comparative effects of test-enhanced learning and self-explanation on long-term retention. Med. Educ. 47, 674–682 (2013). | 19. Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. &amp; Willingham, D. T. Improving Students’ Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology. Psychol. Sci. Public Interest 14, 4–58 (2013).">15,18,19</a></sup> Our pipeline is, in effect, a scaled implementation of test-enhanced learning grafted onto Grand Rounds. The direction held in 9 of 11 cohorts (randomization test on cohort direction, one-sided <i>P</i> = 0.026), which is compatible with a small per-encounter benefit from the weekly dose, one quiz per week with the summary supplied alongside it, although the size of that benefit is not resolved at this sample size. Students' own reports point the same way, with 78.8% of summary recipients reporting being more likely to review Grand Rounds content, 82.4% reporting reduced time required to understand the material, and 65.6% reporting better overall understanding. We would expect that increasing the dose, for example daily micro-quizzes or spaced repetition over the rotation, and pairing each summary with retrieval-practice questions in the summary itself would amplify the effect; this is a focus of ongoing work.</p>
+    <p>Our findings sit within a widening but still heterogeneous body of interventional evidence. The 50-physician trial of LLM-augmented diagnostic reasoning<sup class="cite"><a href="#ref-49" title="49. Goh, E. et al. Large Language Model Influence on Diagnostic Reasoning: A Randomized Clinical Trial. JAMA Netw. Open 7, e2440969 (2024).">49</a></sup> found no measurable improvement in physician performance even though the LLM alone outperformed all physician groups, suggesting that the interface between clinician and model, rather than model capability, is the bottleneck. By contrast, the Gan et al. orthopedic-education trial<sup class="cite"><a href="#ref-50" title="50. Gan, W. et al. Integrating ChatGPT in Orthopedic Education for Medical Undergraduates: Randomized Controlled Trial. J. Med. Internet Res. 26, e57037 (2024).">50</a></sup> in 129 medical students found significant improvement in subject-specific examination performance after a two-week intervention, and the Brügge et al. patient-simulation trial<sup class="cite"><a href="#ref-51" title="51. Brügge, E. et al. Large language models improve clinical decision making of medical students through patient simulation and structured feedback: a randomized controlled trial. BMC Med. Educ. 24, 1391 (2024).">51</a></sup> of 21 students reported clinical-reasoning gains after four feedback sessions. A generative teaching assistant deployed for personalized learning,<sup class="cite"><a href="#ref-52" title="52. Thesen, T. &amp; Park, S. H. A generative AI teaching assistant for personalized learning in medical education. npj Digit. Med. 8, 627 (2025).">52</a></sup> a digital serious game for medical terminology,<sup class="cite"><a href="#ref-53" title="53. Kimiafar, K. et al. Evaluating a digital serious game for learning medical terminology in a randomized controlled trial. npj Digit. Med. 9, 427 (2026).">53</a></sup> an AI-based OSCE platform used during licensure preparation,<sup class="cite"><a href="#ref-54" title="54. Song, J. W. et al. Naturalistic adoption and deliberate practice use of an AI-based OSCE platform during national licensure preparation. npj Digit. Med. https://doi.org/10.1038/s41746-026-03024-3 (2026) doi:10.1038/s41746-026-03024-3.">54</a></sup> and a three-arm trial of digital versus face-to-face peer support<sup class="cite"><a href="#ref-55" title="55. Yurdal, M. O. &amp; Kıncal, R. Y. Effects of digital versus face-to-face peer support on clinical skills: a three-arm randomized trial. npj Digit. Med. 9, 683 (2026).">55</a></sup> report gains in engagement or performance, in designs ranging from usage analyses to randomized trials. The pattern across this literature is consistent with our own: when the LLM is delivered as structured, calibrated, prepared content rather than as a chatbot the student must drive, measurable improvements emerge; when it is offered as an open-ended assistant, they often do not.<sup class="cite"><a href="#ref-49" title="49. Goh, E. et al. Large Language Model Influence on Diagnostic Reasoning: A Randomized Clinical Trial. JAMA Netw. Open 7, e2440969 (2024).">49</a></sup> Our study extends this pattern to a full academic year of weekly delivery across 11 consecutive cohorts.</p>
+    <p>Several limitations qualify these findings. The study was conducted at a single U.S. academic medical center with third-year clerkship students, so generalization to other training programs and specialties requires replication. Three limitations bear most directly on the strength of the inference. First, the study is underpowered for the individual-level effect: detecting the observed between-student effect (<i>d</i> = 0.20) at 80% power and two-sided α = 0.05 would require roughly 394 students per arm, against the 62 and 58 analyzed. Second, arm assignment was fixed at the student level, so repeated quizzes are clustered (ICC 0.38) and the effective sample is nearer 195 than 317 responses; randomization keeps the point estimate unbiased, but precision is lower than the raw response count suggests. Third, and most consequentially for detecting an effect, the instrument is compressed against its ceiling. Quizzes are marked out of 10, and the distribution is left-skewed (skewness −1.03), with 65.6% of responses at 8 or above, 45.4% at 9 or above, and 17.0% at 10, leaving a mean of only 2.15 unearned items per response in the control arm within which any benefit could appear. Restriction of range attenuates observable differences, and in item-response terms, a test whose items are far easier than the examinees' ability carries little information about those examinees: items answered correctly by nearly everyone have near-zero discrimination, so the upper half of the ability distribution is measured poorly. The items were also predominantly recall-level, whereas the benefits of retrieval practice are typically largest for higher-order transfer, so the instrument probed the level at which a summary would be expected to help least. Consistent with attenuation, restricting the analysis to the 22 of 31 quiz administrations with a mean below 85% yielded a larger pooled estimate (+0.40 points, <i>d</i> = +0.21), although this remained non-significant (<i>P</i> = 0.11) and is suggestive rather than confirmatory. A more discriminating instrument, with items targeted near 50 to 70% difficulty, a greater number of items, application-level and clinical-vignette formats, and item-response-theory scoring in place of raw sum scores, would materially increase the sensitivity of a replication. Self-report bias is likely in the qualitative survey, since students who received the summary may have over-reported its perceived value, and survey denominators vary by item. Quizzes were administered in relative proximity to the lecture, so we did not test delayed recall, which is the dimension on which test-enhanced learning shows its largest benefit. Finally, newer model variants became available during the study period but were not re-evaluated through the full Phase 1 protocol, so the specific prompt and model rankings reported here should be read as a demonstration of the calibration method rather than as durable claims about particular models.</p>
+    <p>The natural next steps are a multi-site replication with pre-registered powering for a per-individual effect of <i>d</i> = 0.20; addition of a delayed-recall outcome at 4 to 8 weeks post-lecture to assess the test-enhanced-learning hypothesis directly; re-evaluation of current foundation models under the same Phase 1 rubric to determine whether multi-model dominance has collapsed; inclusion of retrieval-practice questions within the summary itself, converting it from a passive review aid into an active study tool; and a head-to-head comparison of the calibrated pipeline against a generic chatbot-as-tutor condition to isolate the marginal value of calibration.</p>
+    <p>A systematically calibrated end-to-end LLM pipeline produced educationally valid neurology summaries and MCQs, was feasible to deliver weekly across a full academic year, and produced a consistent cohort-level advantage in quiz performance (9 of 11 cohorts; randomization test, one-sided <i>P</i> = 0.026), with substantial self-reported benefits to review behavior and time to understand. The magnitude of the individual-level effect was small and is not resolved by a study of this size, which a larger, pre-registered trial using a more discriminating instrument should address. Different models excelled at different sub-tasks, supporting a task-specific multi-model architecture. The dominant methodological lesson is that prompt and model selection are first-class educational variables, not implementation details, and the practical lesson, offered as a hypothesis for future testing rather than as a demonstrated result, is that AI in medical education is most likely to help when it is deployed as calibrated curricular content rather than as a chatbot.</p>
+
+    <h2 id="methods">Methods</h2>
+    <h3>Setting and participants</h3>
+    <p>The study was conducted during the third-year neurology clerkship rotation at a single allopathic medical school for the weekly Grand Rounds series from January 2025 through January 2026. One hundred and thirty-seven third-year medical students rotated through 11 sequential cohorts, and 120 unique students contributed at least one analyzed response (<a href="#fig1">Fig. 1b</a>). All Grand Rounds lectures were recorded with speaker permission and processed through the pipeline, and 31 quiz administrations were delivered across the 11 cohorts. Participation was voluntary, and quiz scores were not used for academic grading; completing a quiz counted toward attendance.</p>
+    <h3>Pipeline architecture</h3>
+    <p>The end-to-end pipeline (<a href="#fig1">Fig. 1</a>) consisted of four stages. Recorded Grand Rounds audio was first transcribed using OpenAI Whisper (large-v3).<sup class="cite"><a href="#ref-41" title="41. Radford, A. et al. Robust speech recognition via large-scale weak supervision. in Proc. 40th International Conference on Machine Learning vol. 202 28492–28518 (PMLR, 2023).">41</a></sup> Transcripts were then processed by an LLM with a structured prompt to produce both a formatted summary and a 10-item multiple-choice question (MCQ) quiz. Outputs were spot-checked for obvious failures before release, and the resulting summaries and quizzes were distributed to students via email within a week after the lecture.</p>
+    <h3>Phase 1: Prompt calibration</h3>
+    <p>Three lectures spanning diverse neurology subdomains were used for calibration: Neurogenic Bladder (September 4, 2024), Neurovascular Emergencies (October 16, 2024), and Alternative Therapies in ALS (October 30, 2024). Two LLMs were evaluated: Anthropic’s Claude 3.5 Sonnet and OpenAI’s GPT-4 (June 2024 versions). Three prompt variants per task per model were authored: a chain-of-thought prompt (P0), a baseline prompt (P1), and a learning-objective-anchored prompt (P2), yielding six summary variants and six MCQ variants per lecture.</p>
+    <p>Each output was scored against a standardized rubric (<a href="#table1">Table 1</a>). Summaries were scored on three dimensions: (S1) hallucination-free rate, the proportion of tested lectures with no hallucinated content, scored binarily by a trained reviewer with reference to the original transcript; (S2) MCQ answerability, the proportion of accompanying MCQs whose correct answer is derivable from the summary alone; (S3) learning-objective coverage, the proportion of the lecture's stated learning objectives addressed by the summary, judged by trained reviewers against the lecturer's objective list. MCQs were scored on three dimensions: (M1) expert relevance, the proportion of MCQs rated clinically relevant by the lecturer, a board-certified neurologist; (M2) answerability, the proportion of MCQs answerable using any of the four candidate summaries; (M3) MCQ hallucination-free rate, the proportion of MCQ stems containing no fabricated content.</p>
+    <div class="paper-table" id="table1">
+      <div class="paper-table-title"><strong>Table 1.</strong> Calibration rubric and composite scoring schema (Phase 1).</div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Output</th><th>Sub-score</th><th>Definition</th><th>Range</th></tr></thead>
+          <tbody>
+            <tr><td>Summary</td><td>S1</td><td>Hallucination-free rate (no fabricated content vs. transcript)</td><td class="num">0–100%</td></tr>
+            <tr><td>Summary</td><td>S2</td><td>Overall MCQ answerability from summary alone</td><td class="num">0–100%</td></tr>
+            <tr><td>Summary</td><td>S3</td><td>Proportion of stated learning objectives covered by the summary (trained-reviewer judgement)</td><td class="num">0–100%</td></tr>
+            <tr class="row-total"><td>Summary</td><td>Composite</td><td>Equal-weighted mean of S1, S2, S3</td><td class="num">0–100%</td></tr>
+            <tr><td>MCQ</td><td>M1</td><td>Expert (lecturer) clinical relevance rating</td><td class="num">0–100%</td></tr>
+            <tr><td>MCQ</td><td>M2</td><td>Answerability across all candidate summaries</td><td class="num">0–100%</td></tr>
+            <tr><td>MCQ</td><td>M3</td><td>MCQ stem hallucination-free rate</td><td class="num">0–100%</td></tr>
+            <tr class="row-total"><td>MCQ</td><td>Composite</td><td>Equal-weighted mean of M1, M2, M3</td><td class="num">0–100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Composite scores were computed per output type as the equal-weighted mean of the three sub-scores (33.3% each). The optimal prompt for each task (summary, MCQ) was the one with the highest composite score. Annotations totaled 2,692.</p>
+    <h3>Phase 2: Randomized intervention</h3>
+    <p>The optimized pipeline was deployed weekly across 31 Grand Rounds lectures spanning 11 cohorts. Within each cohort, students were randomized to one of two arms (<a href="#fig1">Fig. 1b</a>). Students assigned to the Summary arm received the AI-generated lecture summary as a PDF along with the quiz in the same email, while students assigned to the No-summary arm took the same AI-generated quiz with no summary provided. Randomization was performed at the individual level within each cohort before the first quiz. The same 10-item MCQ quiz was delivered to both arms via a Qualtrics or Google Forms link. Each MCQ was scored binarily and totaled out of 10. When a student submitted multiple attempts on the same quiz, only the first submitted score was used.</p>
+    <p>After the final quiz of each cohort, students received an end-of-cohort qualitative survey (six-point Likert items with no neutral option, plus free-text) capturing self-reported review behavior, perceived comprehension, and time to understand.</p>
+    <h3>Statistical analysis</h3>
+    <p>The outcome was the per-quiz score (0 to 10). The approved protocol pre-specified a directional hypothesis, that students receiving AI-generated summaries would outperform those who did not.</p>
+    <p>Because arm assignment was fixed at the student level before the first quiz, the student is the unit of randomization. We therefore take as the principal individual-level analysis a between-student comparison in which each student contributes a single mean quiz score, compared by Welch's t-test<sup class="cite"><a href="#ref-56" title="56. Welch, B. L. The generalization of ‘Student’s’ problem when several different population variances are involved. Biometrika 34, 28–35 (1947).">56</a></sup> with Cohen's <i>d</i> (pooled SD)<sup class="cite"><a href="#ref-57" title="57. Cohen, J. Statistical Power Analysis for the Behavioral Sciences. (Lawrence Erlbaum Associates, Hillsdale, NJ, 1988).">57</a></sup> as the effect-size measure. This matches the randomization unit and makes no assumption about the correlation among a student's repeated quizzes. The pooled comparison of all responses is reported alongside it, together with the intraclass correlation for student, because most students contributed more than one quiz (mean 2.6, range 1 to 4) and that comparison assumes an independence the data do not support. A linear mixed-effects model with a random intercept for student, fitted to all responses, is reported as a sensitivity analysis.</p>
+    <p>At cohort level, because students are nested within cohorts, and no student appears in more than one cohort or arm, cohort-level inference is unaffected by within-student correlation. The exact binomial sign test is reported alongside as the conventional reference; it assumes each cohort is equally likely to favor either arm, which unequal within-cohort allocation makes only approximately true. The confirmatory analysis is a randomization test on the number of cohorts in which the Summary arm scored higher, reproducing the assignment mechanism: arm labels were permuted among students within cohort over 100,000 permutations, preserving each cohort's allocation ratio and keeping every student's responses together. The same permutation distribution was used to test the size-weighted mean of the cohort differences, which uses magnitude as well as direction. As the protocol specified a direction, one-sided probabilities are reported, with two-sided values obtained by doubling.</p>
+    <p>All analyses used Python 3.11 with NumPy,<sup class="cite"><a href="#ref-58" title="58. Harris, C. R. et al. Array programming with NumPy. Nature 585, 357–362 (2020).">58</a></sup> SciPy,<sup class="cite"><a href="#ref-59" title="59. Virtanen, P. et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. Nat. Methods 17, 261–272 (2020).">59</a></sup> statsmodels<sup class="cite"><a href="#ref-60" title="60. Seabold, S. &amp; Perktold, J. Statsmodels: Econometric and Statistical Modeling with Python. in Proc. 9th Python in Science Conference 92–96 (SciPy, 2010). doi:10.25080/Majora-92bf1922-011.">60</a></sup> and Matplotlib.<sup class="cite"><a href="#ref-61" title="61. Hunter, J. D. Matplotlib: A 2D Graphics Environment. Comput. Sci. Eng. 9, 90–95 (2007).">61</a></sup></p>
+    <h3>Ethics</h3>
+    <p>The study was reviewed by Lifespan Institutional Review Board 2 at Rhode Island Hospital (project 414824, determination 2239881-1, effective 20 October 2024) and received a determination of RESEARCH, NOT HUMAN SUBJECTS RESEARCH. Protocol version 1.0.0 was finalized on 1 October 2024 and specified the directional primary hypothesis, the qualitative secondary endpoints, and a commitment to freeze the generation pipeline before enrollment. Participation was voluntary, quiz performance was not used for academic grading, and no identifiable student data are reported.</p>
+    <h3>Reporting</h3>
+    <p>The trial is reported in accordance with the CONSORT-AI extension.<sup class="cite"><a href="#ref-62" title="62. Liu, X., Cruz Rivera, S., Moher, D., Calvert, M. J. &amp; Denniston, A. K. Reporting guidelines for clinical trial reports for interventions involving artificial intelligence: the CONSORT-AI extension. Nat. Med. 26, 1364–1374 (2020).">62</a></sup> Because the intervention was an educational activity determined not to constitute human subjects research, the study was not registered in a clinical trials registry. Items from the TRIPOD-LLM reporting guideline that apply to a deployed generative pipeline are addressed in the Methods.<sup class="cite"><a href="#ref-43" title="43. Gallifant, J. et al. The TRIPOD-LLM reporting guideline for studies using large language models. Nat. Med. 31, 60–69 (2025).">43</a></sup></p>
+
+    <div class="paper-notes">
+      <h3>Acknowledgements</h3>
+      <p>We thank the Grand Rounds speakers at Brown University Health for permission to record and process their lectures, and the third-year neurology clerkship students who took part. This study received no external funding.</p>
+      <h3>Competing interests</h3>
+      <p>J.K. and H.A.Z. are founders of Dendro Education, LLC, a company developing medical education products. Dendro Education, LLC did not fund this study and was not involved in its design, conduct, analysis, or reporting. The remaining authors declare no competing interests.</p>
+    </div>
+
+    <details class="paper-refs" id="references">
+      <summary>References <span>(62)</span></summary>
+      <ol>
+        <li id="ref-1">Densen, P. Challenges and opportunities facing medical education. Trans. Am. Clin. Climatol. Assoc. 122, 48–58 (2011).</li>
+        <li id="ref-2">Wynter, L., Burgess, A., Kalman, E., Heron, J. E. &amp; Bleasel, J. Medical students: what educational resources are they using? BMC Med. Educ. 19, 36 (2019).</li>
+        <li id="ref-3">Popa, D.-I. et al. Assessing Generative AI Adoption, Tool Preferences, and Cognitive Reliance Among Medical Students: A Cross-Sectional Study. Int. Med. Educ. 5, 66 (2026).</li>
+        <li id="ref-4">Abouammoh, N. et al. Perceptions and Earliest Experiences of Medical Students and Faculty With ChatGPT in Medical Education: Qualitative Study. JMIR Med. Educ. 11, e63400 (2025).</li>
+        <li id="ref-5">Fu, L. et al. Mixed-methods study on GenAI Usage, dependence behaviors, and standardized application paths among Chinese medical students. npj Digit. Med. 9, 714 (2026).</li>
+        <li id="ref-6">Zinchuk, A. V., Flanagan, E. P., Tubridy, N. J., Miller, W. A. &amp; McCullough, L. D. Attitudes of US medical trainees towards neurology education: ‘Neurophobia’ - a global issue. BMC Med. Educ. 10, 49 (2010).</li>
+        <li id="ref-7">Van Hoof, T. J., Monson, R. J., Majdalany, G. T., Giannotti, T. E. &amp; Meehan, T. P. A Case Study of Medical Grand Rounds: Are We Using Effective Methods? Acad. Med. 84, 1144–1151 (2009).</li>
+        <li id="ref-8">Kung, T. H. et al. Performance of ChatGPT on USMLE: Potential for AI-assisted medical education using large language models. PLOS Digit. Health 2, e0000198 (2023).</li>
+        <li id="ref-9">Gilson, A. et al. How Does ChatGPT Perform on the United States Medical Licensing Examination (USMLE)? The Implications of Large Language Models for Medical Education and Knowledge Assessment. JMIR Med. Educ. 9, e45312 (2023).</li>
+        <li id="ref-10">Chen, T. C. et al. Assessment of ChatGPT’s performance on neurology written board examination questions. BMJ Neurol. Open 5, e000530 (2023).</li>
+        <li id="ref-11">Schubert, M. C., Wick, W. &amp; Venkataramani, V. Performance of Large Language Models on a Neurology Board–Style Examination. JAMA Netw. Open 6, e2346721 (2023).</li>
+        <li id="ref-12">Singhal, K. et al. Large language models encode clinical knowledge. Nature 620, 172–180 (2023).</li>
+        <li id="ref-13">Newton, P. M. et al. Can ChatGPT-4o Really Pass Medical Science Exams? A Pragmatic Analysis Using Novel Questions. Med. Sci. Educ. 35, 721–729 (2025).</li>
+        <li id="ref-14">Çelik, A., Kırış, T., Kocabaş, U., Özdemir, E. &amp; Karaca, M. Psychometric characterization of human and artificial intelligence performance on cardiology residency in-service examination items. npj Digit. Med. <a href="https://doi.org/10.1038/s41746-026-03002-9" target="_blank" rel="noopener">https://doi.org/10.1038/s41746-026-03002-9</a> (2026) doi:10.1038/s41746-026-03002-9.</li>
+        <li id="ref-15">Roediger, H. L. &amp; Karpicke, J. D. Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention. Psychol. Sci. 17, 249–255 (2006).</li>
+        <li id="ref-16">Larsen, D. P., Butler, A. C. &amp; Roediger III, H. L. Test-enhanced learning in medical education. Med. Educ. 42, 959–966 (2008).</li>
+        <li id="ref-17">Karpicke, J. D. &amp; Blunt, J. R. Retrieval Practice Produces More Learning than Elaborative Studying with Concept Mapping. Science 331, 772–775 (2011).</li>
+        <li id="ref-18">Larsen, D. P., Butler, A. C. &amp; Roediger III, H. L. Comparative effects of test-enhanced learning and self-explanation on long-term retention. Med. Educ. 47, 674–682 (2013).</li>
+        <li id="ref-19">Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. &amp; Willingham, D. T. Improving Students’ Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology. Psychol. Sci. Public Interest 14, 4–58 (2013).</li>
+        <li id="ref-20">Green, M. L., Moeller, J. J. &amp; Spak, J. M. Test-enhanced learning in health professions education: A systematic review: BEME Guide No. 48. Med. Teach. 40, 337–350 (2018).</li>
+        <li id="ref-21">Ausubel, D. P. The use of advance organizers in the learning and retention of meaningful verbal material. J. Educ. Psychol. 51, 267–272 (1960).</li>
+        <li id="ref-22">Luiten, J., Ames, W. &amp; Ackerson, G. A Meta-analysis of the Effects of Advance Organizers on Learning and Retention. Am. Educ. Res. J. 17, 211–218 (1980).</li>
+        <li id="ref-23">Young, J. Q., Van Merrienboer, J., Durning, S. &amp; Ten Cate, O. Cognitive Load Theory: Implications for medical education: AMEE Guide No. 86. Med. Teach. 36, 371–384 (2014).</li>
+        <li id="ref-24">Lucas, H. C., Upperman, J. S. &amp; Robinson, J. R. A systematic review of large language models and their implications in medical education. Med. Educ. 58, 1276–1285 (2024).</li>
+        <li id="ref-25">Preiksaitis, C. &amp; Rose, C. Opportunities, Challenges, and Future Directions of Generative Artificial Intelligence in Medical Education: Scoping Review. JMIR Med. Educ. 9, e48785 (2023).</li>
+        <li id="ref-26">Abd-alrazaq, A. et al. Large Language Models in Medical Education: Opportunities, Challenges, and Future Directions. JMIR Med. Educ. 9, e48291 (2023).</li>
+        <li id="ref-27">Divito, C. B., Katchikian, B. M., Gruenwald, J. E. &amp; Burgoon, J. M. The tools of the future are the challenges of today: The use of ChatGPT in problem-based learning medical education. Med. Teach. 46, 320–322 (2024).</li>
+        <li id="ref-28">Magalhães Araujo, S. &amp; Cruz-Correia, R. Incorporating ChatGPT in Medical Informatics Education: Mixed Methods Study on Student Perceptions and Experiential Integration Proposals. JMIR Med. Educ. 10, e51151 (2024).</li>
+        <li id="ref-29">Ji, Z. et al. Survey of Hallucination in Natural Language Generation. ACM Comput. Surv. 55, 248 (2023).</li>
+        <li id="ref-30">Tam, T. Y. C. et al. A framework for human evaluation of large language models in healthcare derived from literature review. npj Digit. Med. 7, 258 (2024).</li>
+        <li id="ref-31">Kıyak, Y. S. &amp; Emekli, E. ChatGPT prompts for generating multiple-choice questions in medical education and evidence on their validity: a literature review. Postgrad. Med. J. 100, 858–865 (2024).</li>
+        <li id="ref-32">Kıyak, Y. S., Kaya, A. B. &amp; Emekli, E. Validity of AI-generated multiple-choice questions in medical education: a systematic review. Postgrad. Med. J. <a href="https://doi.org/10.1093/postmj/qgag057" target="_blank" rel="noopener">https://doi.org/10.1093/postmj/qgag057</a> (2026) doi:10.1093/postmj/qgag057.</li>
+        <li id="ref-33">Linde, P. et al. Psychometric properties and detectability of GPT-4o–generated multiple-choice questions compared with human-authored items across imaging specialties. npj Digit. Med. 9, 132 (2026).</li>
+        <li id="ref-34">Qian, W. et al. Performance of DeepSeek in the generation of in-training examination questions in radiology resident education. npj Digit. Med. 9, 384 (2026).</li>
+        <li id="ref-35">Meskó, B. Prompt Engineering as an Important Emerging Skill for Medical Professionals: Tutorial. J. Med. Internet Res. 25, e50638 (2023).</li>
+        <li id="ref-36">Tang, L. et al. Evaluating large language models on medical evidence summarization. npj Digit. Med. 6, 158 (2023).</li>
+        <li id="ref-37">Van Veen, D. et al. Adapted large language models can outperform medical experts in clinical text summarization. Nat. Med. 30, 1134–1142 (2024).</li>
+        <li id="ref-38">Nam, Y. et al. Human-in-the-loop validation of a sequential multi-LLM medical education pipeline. npj Digit. Med. <a href="https://doi.org/10.1038/s41746-026-02978-8" target="_blank" rel="noopener">https://doi.org/10.1038/s41746-026-02978-8</a> (2026) doi:10.1038/s41746-026-02978-8.</li>
+        <li id="ref-39">Pendergrast, T. &amp; Chalmers, Z. Anki Tagger: A Generative AI Tool for Aligning Third-Party Resources to Preclinical Curriculum. JMIR Med. Educ. 9, e48780 (2023).</li>
+        <li id="ref-40">Khurana, J. et al. From lectures to learning outcomes: meaningful integration of AI-generated content in pre-clerkship medical training. BMC Med. Educ. <a href="https://doi.org/10.1186/s12909-026-09975-1" target="_blank" rel="noopener">https://doi.org/10.1186/s12909-026-09975-1</a> (2026) doi:10.1186/s12909-026-09975-1.</li>
+        <li id="ref-41">Radford, A. et al. Robust speech recognition via large-scale weak supervision. in Proc. 40th International Conference on Machine Learning vol. 202 28492–28518 (PMLR, 2023).</li>
+        <li id="ref-42">Jung, E., Durning, S. J. &amp; Schuwirth, L. Health professions education (HPE) in the age of generative AI. npj Digit. Med. <a href="https://doi.org/10.1038/s41746-026-03042-1" target="_blank" rel="noopener">https://doi.org/10.1038/s41746-026-03042-1</a> (2026) doi:10.1038/s41746-026-03042-1.</li>
+        <li id="ref-43">Gallifant, J. et al. The TRIPOD-LLM reporting guideline for studies using large language models. Nat. Med. 31, 60–69 (2025).</li>
+        <li id="ref-44">Farrag, A. N., El-Zeiny, A. &amp; Ali, A. M. Evaluating large language models for pharmacotherapy simulations: a mixed-methods study. npj Digit. Med. 9, 355 (2026).</li>
+        <li id="ref-45">Hunt, V. M. et al. What the AI era doctor should know: a scoping review of proposed artificial intelligence competencies for medical education. npj Digit. Med. 9, 732 (2026).</li>
+        <li id="ref-46">McGrath, S. P., Kim, K. K., Johl, K., Wang, H. &amp; Anderson, N. AI-PACE: a framework for integrating AI into medical education. npj Digit. Med. 9, 595 (2026).</li>
+        <li id="ref-47">Zhang, C. J., Walser, E., Mierzwa, A. &amp; Ott, M. Learning Interrupted: Educational Impact of Interruptions on Surgical Residents. J. Surg. Educ. 79, 875–884 (2022).</li>
+        <li id="ref-48">Armendariz, J. et al. Interruptions to Attending Physician Rounds and Their Effect on Resident Education. J. Grad. Med. Educ. 13, 266–275 (2021).</li>
+        <li id="ref-49">Goh, E. et al. Large Language Model Influence on Diagnostic Reasoning: A Randomized Clinical Trial. JAMA Netw. Open 7, e2440969 (2024).</li>
+        <li id="ref-50">Gan, W. et al. Integrating ChatGPT in Orthopedic Education for Medical Undergraduates: Randomized Controlled Trial. J. Med. Internet Res. 26, e57037 (2024).</li>
+        <li id="ref-51">Brügge, E. et al. Large language models improve clinical decision making of medical students through patient simulation and structured feedback: a randomized controlled trial. BMC Med. Educ. 24, 1391 (2024).</li>
+        <li id="ref-52">Thesen, T. &amp; Park, S. H. A generative AI teaching assistant for personalized learning in medical education. npj Digit. Med. 8, 627 (2025).</li>
+        <li id="ref-53">Kimiafar, K. et al. Evaluating a digital serious game for learning medical terminology in a randomized controlled trial. npj Digit. Med. 9, 427 (2026).</li>
+        <li id="ref-54">Song, J. W. et al. Naturalistic adoption and deliberate practice use of an AI-based OSCE platform during national licensure preparation. npj Digit. Med. <a href="https://doi.org/10.1038/s41746-026-03024-3" target="_blank" rel="noopener">https://doi.org/10.1038/s41746-026-03024-3</a> (2026) doi:10.1038/s41746-026-03024-3.</li>
+        <li id="ref-55">Yurdal, M. O. &amp; Kıncal, R. Y. Effects of digital versus face-to-face peer support on clinical skills: a three-arm randomized trial. npj Digit. Med. 9, 683 (2026).</li>
+        <li id="ref-56">Welch, B. L. The generalization of ‘Student’s’ problem when several different population variances are involved. Biometrika 34, 28–35 (1947).</li>
+        <li id="ref-57">Cohen, J. Statistical Power Analysis for the Behavioral Sciences. (Lawrence Erlbaum Associates, Hillsdale, NJ, 1988).</li>
+        <li id="ref-58">Harris, C. R. et al. Array programming with NumPy. Nature 585, 357–362 (2020).</li>
+        <li id="ref-59">Virtanen, P. et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. Nat. Methods 17, 261–272 (2020).</li>
+        <li id="ref-60">Seabold, S. &amp; Perktold, J. Statsmodels: Econometric and Statistical Modeling with Python. in Proc. 9th Python in Science Conference 92–96 (SciPy, 2010). doi:10.25080/Majora-92bf1922-011.</li>
+        <li id="ref-61">Hunter, J. D. Matplotlib: A 2D Graphics Environment. Comput. Sci. Eng. 9, 90–95 (2007).</li>
+        <li id="ref-62">Liu, X., Cruz Rivera, S., Moher, D., Calvert, M. J. &amp; Denniston, A. K. Reporting guidelines for clinical trial reports for interventions involving artificial intelligence: the CONSORT-AI extension. Nat. Med. 26, 1364–1374 (2020).</li>
+      </ol>
+    </details>
+
+    <p class="paper-source">This article was originally posted as a preprint on <a href="https://www.medrxiv.org/content/10.64898/2026.10.30.26366878" target="_blank" rel="noopener">medRxiv</a> on October 30, 2026 (doi: <a href="https://doi.org/10.64898/2026.10.30.26366878" target="_blank" rel="noopener">10.64898/2026.10.30.26366878</a>). It is made available under a <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC-BY-NC-ND 4.0 International license</a>.</p>
+  </div>
+</article>
+
+<!-- Article CTA -->
+<section class="section-sm">
+  <div class="container">
+    <div class="article-cta">
+      <h3 class="t-title" style="margin-bottom:8px;">Bring calibrated study materials to your program</h3>
+      <p class="t-body t-sub" style="margin-bottom:var(--space-lg);">Dendro turns your program's own lectures into structured summaries and board-style questions.</p>
+      <a href="../contact.html" class="btn btn-primary btn-lg">Request a Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="nav-logo">
+        <img src="../assets/logo.png" alt="Dendro" style="width:22px; opacity:0.7;" />
+        <span class="nav-logo-text" style="font-size:1rem; color:var(--c-text-sub);">Dendro</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#features">Features</a></li>
+        <li><a href="../media.html">Media</a></li>
+        <li><a href="../blog.html">Blog</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <p class="t-small t-dim">© 2025 Dendro Education LLC. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('navWrapper');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Open the reference list when a citation (or a #ref-N link) is followed.
+  const refs = document.getElementById('references');
+  function openRefsForHash() {
+    if (refs && /^#ref-\d+$/.test(location.hash)) {
+      refs.open = true;
+      const target = document.querySelector(location.hash);
+      if (target) target.scrollIntoView({ block: 'center' });
+    }
+  }
+  document.querySelectorAll('.cite a').forEach(a => {
+    a.addEventListener('click', () => { if (refs) refs.open = true; });
+  });
+  window.addEventListener('hashchange', openRefsForHash);
+  openRefsForHash();
+</script>
+</body>
+</html>
