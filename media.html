@@ -155,6 +155,9 @@
     /* Press card (same card format as the videos) */
     a.video-card { text-decoration: none; color: inherit; }
     .video-embed-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* Research figure thumbnails: show the whole figure on its white background */
+    .video-embed-wrap.figure-thumb { background: var(--c-white); }
+    .video-embed-wrap.figure-thumb img { object-fit: contain; }
     .video-tag.press {
       background: rgba(224,99,120,0.1);
       color: #e8899b;
@@ -207,7 +210,7 @@
         <span class="t-label t-green">Media</span>
       </div>
       <h1 class="t-display anim-fade-up anim-delay-1" style="margin-bottom:var(--space-md);">See Dendro in action.</h1>
-      <p class="t-body-lg t-sub anim-fade-up anim-delay-2">Press coverage, our Brown Venture Prize pitch, AAN research talk, and full product overview — see how Dendro turns medical lectures into structured, board-ready study materials.</p>
+      <p class="t-body-lg t-sub anim-fade-up anim-delay-2">Press coverage, our research preprint, Brown Venture Prize pitch, AAN research talk, and full product overview — see how Dendro turns medical lectures into structured, board-ready study materials.</p>
     </div>
   </div>
 </div>
@@ -221,6 +224,19 @@
     </div>
 
     <div class="videos-grid">
+
+      <!-- Featured: preprint (most recent) -->
+      <a class="video-card featured" href="research/calibrated-llms.html">
+        <div class="video-embed-wrap figure-thumb">
+          <img src="assets/research/calibrated-llms-card.webp" alt="Quiz scores by arm and per-cohort effect sizes from the calibrated LLM study" loading="lazy" />
+        </div>
+        <div class="video-card-body">
+          <span class="video-tag research">Research</span>
+          <div class="video-title">Preprint: Calibrated large language models demonstrate a consistent advantage in a randomized longitudinal medical education intervention</div>
+          <p class="video-desc">A year-long randomized study across 11 neurology clerkship cohorts. Students who received a calibrated AI-generated summary before each weekly Grand Rounds quiz scored higher in 9 of 11 cohorts.</p>
+          <p class="video-meta">Khurana, Zaki, et al. · October 30, 2026</p>
+        </div>
+      </a>
 
       <!-- Featured: AMA press coverage -->
       <a class="video-card featured" href="https://www.ama-assn.org/medical-students/succeed-medical-school/using-ai-study-medical-students-should-know-do-s-and-don-ts" target="_blank" rel="noopener">

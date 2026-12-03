@@ -20,6 +20,7 @@ python3 -m http.server 8000
 
 - `index.html` — the homepage. **This is a self-contained bundler artifact, not a hand-written HTML page.** The real markup lives JSON-encoded on a single line inside `<script type="__bundler/template">`. Assets (logo, screenshots, etc.) are base64-packed into `<script type="__bundler/manifest">`. On load, a small bootloader decodes assets to blob URLs, swaps UUIDs in the template, and replaces the document. Anything you append directly to `<body>` gets discarded at runtime. To edit content, you must modify the JSON-encoded template string — see "Editing index.html" below.
 - `about.html`, `media.html`, `contact.html` — normal standalone HTML pages.
+- `blog/*.html` and `research/*.html` — article pages sharing the same article layout (relative `../` paths). `research/calibrated-llms.html` reproduces the team's preprint verbatim (figures in `assets/research/`); keep its text matching the posted preprint and keep the preprint notice and license line.
 - `robots.txt`, `sitemap.xml` — SEO crawler files. Both reference `https://dendroeducation.com` as the canonical host. If the canonical host changes, update both files plus every `<link rel="canonical">`, `og:url`, and JSON-LD `url` field across all four HTML pages.
 
 The homepage uses internal anchors (`#home`, `#how`, `#features`, `#media`, `#testimonial`, `#about`, `#contact`) and a single-page nav. Other pages link back to anchors on `index.html`.
